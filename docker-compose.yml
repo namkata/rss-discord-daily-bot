@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  discord-bot:
+    build: .
+    container_name: rss_discord_bot
+    restart: always
+    environment:
+      - DISCORD_TOKEN=${DISCORD_TOKEN}
+      - DISCORD_CHANNEL_ID=${DISCORD_CHANNEL_ID}
+      - FETCH_INTERVAL=${FETCH_INTERVAL}
+      - DAILY_POST_HOUR=${DAILY_POST_HOUR}
+      - TIMEZONE=${TIMEZONE}
+      - DATA_DIR=/app/data
+    volumes:
+      - ./data:/app/data
+    env_file:
+      - .env
